@@ -222,3 +222,4 @@ All asset paths are relative, so the site works under the repository sub-path wi
   - Both are used only as product references for this non-commercial academic project. No affiliation or endorsement is implied.
 - **Fonts:** Google Fonts (Anton, Manrope, Instrument Serif, JetBrains Mono), under the SIL Open Font License.
 - **Design and development:** the author of this repository, as part of their final-year project.
+- **Copyright:** © 2026 — Optimum Nutrition Product Landing Page. All rights reserved. This notice (shown at the bottom of the footer) covers only the **original project code and design**. It does not cover Optimum Nutrition's trademarks, logos or product images, which remain the property of their respective owners.
