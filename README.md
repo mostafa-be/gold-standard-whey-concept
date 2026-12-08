@@ -147,7 +147,7 @@ The interface is written in **French**, uses French number formatting (decimal c
 - Mobile-first layout with dedicated breakpoints. On phones, the product image appears right after the headline.
 - A **sticky header** that hides when scrolling down, reappears when scrolling up, and highlights the active section in the navigation.
 - A full-screen **mobile menu** that closes with Escape.
-- A permanent **"unofficial project" strip** at the top of every page, and a disclaimer in the configurator and in the footer.
+- **Unofficial-project notices:** in the hero ("Concept non officiel"), under the prices in the configurator, in the FAQ, and as a full-width line at the bottom of the footer.
 
 ### 6.8 Accessibility
 - Semantic landmarks, a single `h1`, and a "skip to content" link.
