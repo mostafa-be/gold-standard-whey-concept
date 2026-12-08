@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40">
+  <defs>
+    <linearGradient id="nx-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E3C477"/><stop offset=".5" stop-color="#C8A34D"/><stop offset="1" stop-color="#9A7A35"/>
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="9" fill="url(#nx-gold)"/>
+  <path fill="#090909" d="M12 11H16.4V29H12Z M23.6 11H28V29H23.6Z M12 11H16.8L28 29H23.2Z"/>
+</svg>

@@ -1,0 +1,32 @@
+
+# Dependencies and build output (none are needed: the site is plain HTML/CSS/JS)
+node_modules/
+dist/
+build/
+.cache/
+
+# Secrets and local environment
+.env
+.env.*
+*.pem
+*.key
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local tooling
+_cap.html
+
+# Source files the page does not use (keeps the repository to what the site serves)
+assets/img/originals/
+assets/img/brand/nutrix-logo.svg
+assets/logo/

@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gold Standard 100% Whey : concept de landing page (non officiel)</title>
+  <meta name="description"
+    content="Concept non officiel de landing page pour la Gold Standard 100% Whey d'Optimum Nutrition : 8 saveurs, 2 formats. Projet de portfolio, non affilié à la marque." />
+  <meta name="theme-color" content="#090909" />
+  <!-- Unofficial concept: kept out of search results so it is never mistaken for the brand's own page -->
+  <meta name="robots" content="noindex, nofollow" />
+  <!-- Absolute URLs for link previews (fill in after GitHub Pages is live):
+       <meta property="og:url" content="https://YOUR-USERNAME.github.io/gold-standard-whey-concept/" />
+       <meta property="og:image" content="https://YOUR-USERNAME.github.io/gold-standard-whey-concept/assets/img/product/gold-standard-100-whey-double-rich-chocolate-2lb.webp" /> -->
+
+  <!-- Social sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Gold Standard Whey · concept non officiel" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="Gold Standard 100% Whey : concept de landing page (non officiel)" />
+  <meta property="og:description"
+    content="Concept de design non officiel : sélecteur de 8 saveurs, formats 2 lb et 5 lb, valeurs nutritionnelles. Non affilié à Optimum Nutrition." />
+  <meta property="og:image:alt" content="Optimum Nutrition Gold Standard 100% Whey, Double Rich Chocolate, pot de 2 lb" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gold Standard 100% Whey : concept de landing page (non officiel)" />
+  <meta name="twitter:description"
+    content="Concept de design non officiel, projet de portfolio. Non affilié à Optimum Nutrition." />
+  <!-- Favicons: SVG for modern browsers, PNG/ICO fallbacks, iOS home-screen icon -->
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" href="assets/img/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/img/brand/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png" />
+
+  <!-- Hide the announcement bar before first paint if it was dismissed in this session -->
+  <script>try { if (sessionStorage.getItem("gsw-concept-announce") === "closed") document.documentElement.classList.add("announce-off"); } catch (e) { }</script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Hero product render: start fetching before CSS/JS -->
+  <link rel="preload" as="image" href="assets/img/product/gold-standard-100-whey-double-rich-chocolate-2lb.webp"
+    fetchpriority="high" />
+
+  <!-- Tailwind CSS (Play CDN) + design tokens -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: "#090909",
+            charcoal: "#151515",
+            card: "#202020",
+            gold: "#C8A34D",
+            goldlight: "#E3C477",
+            ivory: "#F5F2E9",
+            muted: "#A7A7A7",
+          },
+          fontFamily: {
+            display: ["Anton", "Impact", "sans-serif"],
+            serif: ["Instrument Serif", "Georgia", "serif"],
+            sans: ["Manrope", "ui-sans-serif", "system-ui", "sans-serif"],
+            mono: ["JetBrains Mono", "ui-monospace", "monospace"],
+          },
+          maxWidth: { site: "1320px" },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="bg-obsidian font-sans text-ivory antialiased">
+  <a href="#main" class="skip-link">Aller au contenu</a>
+
+  <!-- =====================================================
+       HEADER
+       ===================================================== -->
+  <header id="siteHeader" class="site-header fixed inset-x-0 top-0 z-50">
+    <!-- Always visible: this is an unofficial concept, not the brand's site -->
+    <p class="concept-strip"><b>Concept non officiel</b><span><span class="hidden sm:inline">Projet de portfolio, </span>non affilié à Optimum Nutrition<span class="hidden md:inline"> ni approuvé par la marque</span></span></p>
+    <!-- Announcement bar: Black Friday, sliding ticker (script.js repeats the list to fill the width; pauses on hover/focus) -->
+    <div class="announce" id="announce" role="region" aria-label="Offre Black Friday">
+      <div class="announce-viewport">
+        <div class="announce-track" id="announceTrack">
+          <ul class="announce-list">
+            <li><span class="announce-tag">Black Friday</span><span><b data-promo-pct>−20 %</b> sur la Gold Standard 100% Whey</span></li>
+            <li>Toutes les saveurs et tous les formats</li>
+            <li>8 saveurs Gold Standard · pots de 2 lb et 5 lb</li>
+            <li>Offre fictive : démonstration de design</li>
+            <li><a href="#shop" class="announce-link">Voir l'offre<svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg></a></li>
+          </ul>
+        </div>
+      </div>
+      <button type="button" class="announce-close" id="announceClose" aria-label="Fermer l'annonce">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="mx-auto flex h-[76px] max-w-site items-center justify-between gap-6 px-5 md:px-8">
+      <div class="header-brands">
+        <!-- Product brand logo, used as a product reference (see the disclaimer strip) -->
+        <a href="#home" class="brand group" aria-label="Accueil">
+          <img class="brand-partner-logo" src="assets/img/brand/optimum-nutrition-logo-white.svg"
+            alt="Optimum Nutrition" width="751" height="211" />
+
+        </a>
+      </div>
+      <div class="flex items-center">
+      <nav class="hidden lg:block" aria-label="Navigation principale">
+        <ul class="flex items-center gap-1 text-[13px] font-semibold uppercase tracking-[.12em]">
+          <li><a href="#product" class="nav-link" data-nav="product">Produit</a></li>
+          <li><a href="#benefits" class="nav-link" data-nav="benefits">Atouts</a></li>
+          <li><a href="#shop" class="nav-link" data-nav="shop">Saveurs</a></li>
+          <li><a href="#reviews" class="nav-link" data-nav="reviews">Avis</a></li>
+          <li><a href="#faq" class="nav-link" data-nav="faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="icon-btn lg:hidden" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false"
+        aria-controls="mobileMenu">
+        <span class="burger" aria-hidden="true"><i></i><i></i></span>
+      </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile navigation -->
+  <div id="mobileMenu" class="mobile-menu lg:hidden" aria-hidden="true">
+    <nav aria-label="Navigation mobile">
+      <ul class="flex flex-col">
+        <li><a href="#product"><span>01</span>Produit</a></li>
+        <li><a href="#benefits"><span>02</span>Atouts</a></li>
+        <li><a href="#shop"><span>03</span>Saveurs</a></li>
+        <li><a href="#reviews"><span>04</span>Avis</a></li>
+        <li><a href="#faq"><span>05</span>FAQ</a></li>
+        <li><a href="#about"><span>06</span>À propos</a></li>
+      </ul>
+    </nav>
+    <a href="#shop" class="btn btn-primary h-14 w-full text-sm"><span>Choisir une saveur</span><svg viewBox="0 0 24 24"
+        class="btn-arrow h-4 w-4" aria-hidden="true">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg></a>
+  </div>
+
+  <main id="main">
+    <!-- =====================================================
+         HERO
+         ===================================================== -->
+    <section id="home" class="hero relative overflow-hidden">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-rule hero-rule--a"></div>
+        <div class="hero-rule hero-rule--b"></div>
+      </div>
+
+      <div class="hero-inner relative mx-auto max-w-site px-5 md:px-8">
+        <!-- Copy (split in two so phones can show the product right after the headline) -->
+        <div class="hero-top relative z-10">
+          <p class="eyebrow intro" style="--i:0">Concept non officiel · Protéine whey</p>
+
+          <h1 class="hero-title mt-6">
+            <span class="mask-line"><span class="intro-line" style="--i:1">Gold Standard</span></span>
+            <span class="mask-line"><span class="intro-line text-metal" style="--i:2">100% Whey.</span></span>
+          </h1>
+        </div>
+
+        <div class="hero-bottom relative z-10">
+          <p class="intro max-w-[470px] text-[17px] leading-relaxed text-muted" style="--i:3">
+            La protéine whey en poudre d'Optimum Nutrition, avec l'isolat de lactosérum comme source principale : 24 g de protéines et 5,5 g de BCAA naturellement présents par dose. Huit saveurs en pots de 2 lb et 5 lb.
+          </p>
+
+          <div class="hero-product intro mt-8" style="--i:4">
+            <div>
+              <img class="on-logo" src="assets/img/brand/optimum-nutrition-logo-white.svg" alt="Optimum Nutrition"
+                width="751" height="211" />
+              <p class="mt-2 text-lg font-bold leading-tight text-white">Double Rich Chocolate</p>
+              <p class="text-sm text-muted">Pot de 2 lb · 29 doses</p>
+            </div>
+            <div class="hero-price">
+              <p><span data-price-hero>519</span><small>DH</small></p>
+              <div class="price-stack">
+                <s class="price-was" data-price-hero-was>649 DH</s>
+                <span class="sale-badge" data-sale-badge>BF −20 %</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="intro mt-8 flex flex-wrap gap-3" style="--i:5">
+            <a href="#shop" class="btn btn-primary h-14 px-8 text-[13px]">
+              <span>Choisir une saveur</span>
+              <svg viewBox="0 0 24 24" class="btn-arrow h-4 w-4" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+            <a href="#product" class="btn btn-ghost h-14 px-8 text-[13px]">
+              <span>Découvrir le produit</span>
+            </a>
+          </div>
+
+          <dl class="hero-stats intro" style="--i:6">
+            <div>
+              <dt class="stat-label">Protéines</dt>
+              <dd class="stat-value">24<small>g</small></dd>
+            </div>
+            <div>
+              <dt class="stat-label">Calories</dt>
+              <dd class="stat-value">120</dd>
+            </div>
+            <div>
+              <dt class="stat-label">BCAA*</dt>
+              <dd class="stat-value">5.5<small>g</small></dd>
+            </div>
+          </dl>
+          <p class="intro mt-3 font-mono text-[10.5px] leading-relaxed text-muted/80" style="--i:6">Par dose de 31 g de Double Rich Chocolate. *Naturellement présents.</p>
+        </div>
+
+        <!-- Product stage -->
+        <div class="hero-visual relative">
+          <div class="stage" id="heroStage">
+            <div class="stage-arch" aria-hidden="true"><span class="stage-spot"></span><span class="stage-beam"></span>
+            </div>
+            <div class="stage-floor" aria-hidden="true"></div>
+
+            <div class="stage-product" data-tilt>
+              <span class="stage-shadow" aria-hidden="true"></span>
+              <img src="assets/img/product/gold-standard-100-whey-double-rich-chocolate-2lb.webp"
+                alt="Optimum Nutrition Gold Standard 100% Whey, Double Rich Chocolate, pot de 2 lb, face avant"
+                class="product-img" width="954" height="1600" fetchpriority="high" decoding="async" />
+            </div>
+
+            <div class="note note-a" aria-hidden="true"><b>24 g</b><span>Protéines par dose</span></div>
+            <div class="note note-c" aria-hidden="true"><b>29</b><span>Doses<br />par pot</span></div>
+            <div class="note note-b" aria-hidden="true"><b>Double Rich<br />Chocolate</b><span>Saveur</span></div>
+
+            <p class="stage-index" aria-hidden="true"><span>N°01</span> Gold Standard 100% Whey</p>
+          </div>
+        </div>
+      </div>
+
+      <a href="#highlights" class="scroll-cue hidden lg:flex" aria-label="Faire défiler vers les points clés">
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+        <span class="font-mono text-[10px] uppercase tracking-[.28em]">Défiler</span>
+      </a>
+    </section>
+
+    <!-- =====================================================
+         PRODUCT HIGHLIGHTS
+         ===================================================== -->
+    <section id="highlights" class="highlights" aria-label="Points clés du produit">
+      <div class="mx-auto max-w-site px-5 md:px-8">
+        <ul class="highlight-grid">
+          <li class="reveal"><b><span data-count="24">24</span><small>g</small></b><span>Protéines<br />par dose</span>
+          </li>
+          <li class="reveal" style="--d:1"><b>5.5<small>g</small></b><span>BCAA par dose<br />naturellement présents</span></li>
+          <li class="reveal" style="--d:2"><b><span data-count="120">120</span></b><span>Calories<br />par dose</span></li>
+          <li class="reveal" style="--d:3"><b><span data-count="8">8</span></b><span>Saveurs<br />pots de 2 lb et 5 lb</span></li>
+        </ul>
+        <p class="highlight-note">Par dose de 31 g de Double Rich Chocolate. Les valeurs varient légèrement selon la saveur.</p>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PRODUCT PRESENTATION
+         ===================================================== -->
+    <section id="product" class="section relative">
+      <div class="mx-auto max-w-site px-5 md:px-8">
+        <div class="section-head">
+          <p class="eyebrow reveal"><em>01</em> Le produit</p>
+          <h2 class="section-title reveal">Qu'est-ce que la Gold Standard<br /><span class="text-metal">100% Whey ?</span></h2>
+          <p class="section-lede reveal">La Gold Standard 100% Whey est la protéine whey en poudre d'Optimum Nutrition, à base d'un mélange d'isolat, de concentré et de whey hydrolysée. Elle aide chacun à atteindre ses apports en protéines, à tous les niveaux de pratique : du coureur régulier à l'athlète de force en compétition, en passant par l'habitué de la salle.</p>
+        </div>
+
+        <div class="grid gap-10 lg:grid-cols-12 lg:gap-14">
+          <!-- Image with hotspots -->
+          <div class="reveal lg:col-span-7 lg:sticky lg:top-24 lg:self-start">
+            <div class="showcase" id="showcase">
+              <div class="showcase-bg" aria-hidden="true"></div>
+              <span class="showcase-word" aria-hidden="true">WHEY</span>
+              <!-- Frame keeps the image's aspect ratio, so hotspot % map onto the tub itself -->
+              <div class="showcase-frame">
+                <img src="assets/img/product/gold-standard-100-whey-double-rich-chocolate-2lb.webp"
+                  alt="Optimum Nutrition Gold Standard 100% Whey, Double Rich Chocolate, pot de 2 lb (1,98 lb, 899 g), étiquette avant"
+                  class="showcase-img" width="954" height="1600" loading="lazy" decoding="async" />
+
+                <button type="button" class="hotspot" style="--x:88%;--y:51%" aria-expanded="false"
+                  aria-describedby="hs1">
+                  <span class="sr-only">Mélange de protéines</span>
+                  <span class="hotspot-tip hotspot-tip--left" id="hs1" role="tooltip"><b>Mélange de protéines whey</b>Isolat, concentré et whey hydrolysée. 100 % des protéines issues du lactosérum.</span>
+                </button>
+                <button type="button" class="hotspot" style="--x:6%;--y:80%" aria-expanded="false"
+                  aria-describedby="hs2">
+                  <span class="sr-only">Protéines par dose</span>
+                  <span class="hotspot-tip hotspot-tip--right" id="hs2" role="tooltip"><b>24 g de protéines</b>par dose de 31 g, 120 kcal</span>
+                </button>
+                <button type="button" class="hotspot" style="--x:94%;--y:77%" aria-expanded="false"
+                  aria-describedby="hs3">
+                  <span class="sr-only">Format et doses</span>
+                  <span class="hotspot-tip hotspot-tip--left" id="hs3" role="tooltip"><b>29 doses</b>Format 2 lb. Poids net indiqué : 1,98 lb (899 g).</span>
+                </button>
+              </div>
+              <p class="showcase-caption">Touchez les points pour explorer l'étiquette</p>
+            </div>
+          </div>
+
+          <!-- Details -->
+          <div class="lg:col-span-5">
+            <ol class="feature-list">
+              <li class="reveal">
+                <span class="feature-num">01</span>
+                <div>
+                  <h3>L'isolat de whey en premier</h3>
+                  <p>L'isolat de protéines de lactosérum, une forme filtrée de la whey, est l'ingrédient n° 1, suivi du concentré et des protéines de lactosérum hydrolysées. Toutes les protéines proviennent du lactosérum.</p>
+                </div>
+              </li>
+              <li class="reveal">
+                <span class="feature-num">02</span>
+                <div>
+                  <h3>24 g de protéines, 5,5 g de BCAA</h3>
+                  <p>Chaque saveur apporte 24 g de protéines par dose, et 5,5 g de BCAA naturellement présents selon Optimum Nutrition. La Double Rich Chocolate compte 120 kcal et 3 g de glucides par mesurette de 31 g.</p>
+                </div>
+              </li>
+              <li class="reveal">
+                <span class="feature-num">03</span>
+                <div>
+                  <h3>Se mélange avec un verre et une cuillère</h3>
+                  <p>Pas besoin de blender : un verre et une cuillère suffisent. Remuez, secouez ou mixez environ 30 secondes.</p>
+                </div>
+              </li>
+              <li class="reveal">
+                <span class="feature-num">04</span>
+                <div>
+                  <h3>Sans gluten, testée pour les substances interdites</h3>
+                  <p>Deux atouts mis en avant par Optimum Nutrition, avec le label Informed Choice.</p>
+                </div>
+              </li>
+            </ol>
+
+            <!-- Specs -->
+            <div class="reveal mt-10">
+              <p class="eyebrow">Caractéristiques</p>
+              <dl class="spec-grid mt-5">
+                <div>
+                  <dt>Marque</dt>
+                  <dd>Optimum Nutrition</dd>
+                </div>
+                <div>
+                  <dt>Produit</dt>
+                  <dd>Gold Standard 100% Whey</dd>
+                </div>
+                <div>
+                  <dt>Catégorie</dt>
+                  <dd>Protéine whey en poudre</dd>
+                </div>
+                <div>
+                  <dt>Saveur</dt>
+                  <dd>Double Rich Chocolate</dd>
+                </div>
+                <div>
+                  <dt>Poids net</dt>
+                  <dd>1,98 lb (899 g)</dd>
+                </div>
+                <div>
+                  <dt>Doses</dt>
+                  <dd>29 par pot</dd>
+                </div>
+                <div>
+                  <dt>Dose</dt>
+                  <dd>31 g (environ 1 mesurette)</dd>
+                </div>
+                <div>
+                  <dt>Allergènes</dt>
+                  <dd>Contient : lait, soja</dd>
+                </div>
+                <div>
+                  <dt>UPC</dt>
+                  <dd>748927028614</dd>
+                </div>
+                <div>
+                  <dt>Marché</dt>
+                  <dd>Étiquette US</dd>
+                </div>
+              </dl>
+              <p class="mt-4 text-xs leading-relaxed text-muted">Caractéristiques du pot Double Rich Chocolate 2 lb présenté. Les autres saveurs et formats varient légèrement ; la section <a class="text-link" href="#details">Valeurs nutritionnelles</a> suit votre sélection.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         BENEFITS
+         ===================================================== -->
+    <section id="benefits" class="section relative">
+      <div class="mx-auto grid max-w-site gap-12 px-5 md:px-8 lg:grid-cols-12 lg:gap-16">
+        <figure class="flavor-figure reveal lg:col-span-5 lg:sticky lg:top-24 lg:self-start">
+          <img src="assets/img/flavor/double-rich-chocolate.webp"
+            alt="Barre de chocolat plongeant dans du chocolat fondu, photo de la saveur Double Rich Chocolate d'Optimum Nutrition"
+            width="1500" height="1060" loading="lazy" decoding="async" />
+          <figcaption>
+            <span>La saveur</span>
+            <b>Double Rich Chocolate</b>
+            <em>Cacao en poudre (traité aux alcalis) · arômes artificiels</em>
+          </figcaption>
+        </figure>
+
+        <div class="lg:col-span-7">
+          <p class="eyebrow reveal"><em>02</em> Pourquoi elle trouve sa place</p>
+          <h2 class="section-title reveal mt-5">Ce que contient<br /><span class="text-metal">chaque mesurette.</span></h2>
+
+          <ol class="benefit-list">
+            <li class="reveal">
+              <span class="benefit-num">01</span>
+              <div>
+                <h3>Atteignez vos apports en protéines</h3>
+                <p>24 g de protéines de qualité par dose pour vous aider à atteindre votre objectif quotidien, dans le cadre d'une alimentation équilibrée et d'un programme d'entraînement.</p>
+              </div>
+              <span class="benefit-metric">24<small>g</small></span>
+            </li>
+            <li class="reveal">
+              <span class="benefit-num">02</span>
+              <div>
+                <h3>Après l'entraînement, ou à tout moment</h3>
+                <p>Optimum Nutrition conseille un shake 30 à 60 minutes après l'entraînement, ou comme collation à tout moment de la journée.</p>
+              </div>
+              <span class="benefit-metric">30<small>–60 min</small></span>
+            </li>
+            <li class="reveal">
+              <span class="benefit-num">03</span>
+              <div>
+                <h3>Prêt en 30 secondes environ</h3>
+                <p>Environ une mesurette dans 180 à 240 ml d'eau froide, de lait ou d'une autre boisson. Remuez, secouez ou mixez jusqu'à dissolution.</p>
+              </div>
+              <span class="benefit-metric">30<small>sec</small></span>
+            </li>
+            <li class="reveal">
+              <span class="benefit-num">04</span>
+              <div>
+                <h3>1 g de sucres, 1,5 g de lipides</h3>
+                <p>Par mesurette de 31 g de Double Rich Chocolate, avec 3 g de glucides. Le tableau complet de chaque saveur figure dans la section Valeurs nutritionnelles.</p>
+              </div>
+              <span class="benefit-metric">1<small>g de sucres</small></span>
+            </li>
+          </ol>
+
+          <ul class="macro-list reveal" aria-label="Macronutriments par dose, Double Rich Chocolate">
+            <li><span>Protéines</span><b>24 g</b></li>
+            <li><span>Glucides</span><b>3 g</b></li>
+            <li><span>Lipides</span><b>1,5 g</b></li>
+            <li><span>Sucres</span><b>1 g</b></li>
+          </ul>
+          <p class="mt-3 font-mono text-[10.5px] text-muted">Par dose de 31 g · Double Rich Chocolate</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PRODUCT EXPERIENCE (full-bleed photography)
+         ===================================================== -->
+    <section id="experience" class="experience" aria-labelledby="exp-title">
+      <div class="experience-media" aria-hidden="true">
+        <img src="assets/img/lifestyle/scoop-prep.webp" alt="" width="1500" height="930" loading="lazy"
+          decoding="async" />
+      </div>
+      <div class="experience-inner mx-auto max-w-site px-5 md:px-8">
+        <div class="max-w-xl">
+          <p class="eyebrow reveal"><em>03</em> Le rituel</p>
+          <h2 id="exp-title" class="section-title reveal mt-5">Une mesurette.<br /><span class="text-metal">Trente secondes.</span></h2>
+          <p class="reveal mt-5 max-w-md text-muted">Comment préparer un shake Gold Standard Whey, selon le mode d'emploi d'Optimum Nutrition.</p>
+        </div>
+        <ol class="ritual">
+          <li class="reveal"><span>01</span>
+            <h3>Doser</h3>
+            <p>Environ 1 mesurette (31 à 32 g selon la saveur).</p>
+          </li>
+          <li class="reveal" style="--d:1"><span>02</span>
+            <h3>Verser</h3>
+            <p>180 à 240 ml d'eau froide, de lait ou d'une autre boisson.</p>
+          </li>
+          <li class="reveal" style="--d:2"><span>03</span>
+            <h3>Secouer</h3>
+            <p>Remuez, secouez ou mixez environ 30 secondes, jusqu'à dissolution.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CONFIGURATOR (prices and promotion are a design demonstration)
+         ===================================================== -->
+    <section id="shop" class="section relative">
+      <div class="relative mx-auto max-w-site px-5 md:px-8">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow reveal"><em>04</em> Configurateur</p>
+            <h2 class="section-title reveal mt-5">Choisissez votre<br /><span class="text-metal">Gold Standard Whey.</span></h2>
+          </div>
+          <p class="reveal max-w-md text-muted">Choisissez une saveur et un format : la photo, l'étiquette et les valeurs nutritionnelles s'adaptent. Les prix et l'offre <b class="text-ivory">Black Friday −20 %</b> sont fictifs et servent uniquement à montrer le design d'une promotion.</p>
+        </div>
+
+        <div class="buy-card reveal" id="buyCard">
+          <!-- Gallery -->
+          <div class="buy-media">
+            <div class="buy-spot" aria-hidden="true"></div>
+            <div class="zoom" id="zoom" tabindex="0" aria-label="Image du produit. Survolez-la pour zoomer.">
+              <img src="assets/img/product/gold-standard-100-whey-double-rich-chocolate-2lb.webp"
+                alt="Optimum Nutrition Gold Standard 100% Whey, Double Rich Chocolate, pot de 2 lb, face avant"
+                width="954" height="1600" loading="lazy" decoding="async" id="zoomImg" data-flavor="drc" data-size="2lb"
+                data-view="front" />
+            </div>
+            <span class="buy-badge">Visuel officiel du pot</span>
+            
+          </div>
+
+          <!-- Config -->
+          <div class="buy-body">
+            <div class="buy-brand">
+              <img class="on-logo" src="assets/img/brand/optimum-nutrition-logo-white.svg" alt="Optimum Nutrition"
+                width="751" height="211" />
+              
+            </div>
+            <h3 class="mt-4 font-display text-[clamp(2.3rem,4vw,3.5rem)] uppercase leading-[.92]">Gold
+              Standard<br />100% Whey</h3>
+            <p class="mt-3 text-muted">Protéine whey en poudre · <span data-sel-flavor-label>Double Rich Chocolate</span> ·
+              <span data-sel-size-label>1,98 lb / 899 g</span>
+            </p>
+
+            <div class="buy-price">
+              <p><span data-price>519</span><small>DH</small></p>
+              <div class="price-stack">
+                <s class="price-was" data-price-was>649 DH</s>
+                <span class="sale-badge" data-sale-badge>BF −20 %</span>
+              </div>
+            </div>
+            <p class="promo-save" data-promo-save>Black Friday : vous économisez 130 DH</p>
+            <p class="mt-2 font-mono text-[11px] text-muted" data-unit-price>≈ 17,90 DH par dose</p>
+
+            <fieldset class="mt-8">
+              <legend class="option-legend">Saveur <span data-sel-flavor-label>Double Rich Chocolate</span></legend>
+              <div class="flavor-grid mt-3" id="flavorOptions" role="radiogroup" aria-label="Saveur"></div>
+              <p class="flavor-about mt-3" id="flavorNote" aria-live="polite">Whey chocolat au cacao en poudre traité aux alcalis : 120 kcal et 1 g de sucres par mesurette de 31 g.</p>
+            </fieldset>
+
+            <fieldset class="mt-6">
+              <legend class="option-legend">Format</legend>
+              <div class="mt-3 grid grid-cols-2 gap-2" id="sizeOptions" role="radiogroup" aria-label="Format"></div>
+            </fieldset>
+
+            <!-- Nothing is sold here: no cart, no checkout, no delivery terms -->
+            <p class="concept-note"><b>Démonstration de design</b> Prix et promotion fictifs. Ce site ne vend aucun produit : aucune commande ni aucun paiement n'est possible.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PRODUCT DETAILS — TABS
+         ===================================================== -->
+    <section id="details" class="section relative">
+      <div class="mx-auto max-w-site px-5 md:px-8">
+        <div class="section-head">
+          <p class="eyebrow reveal"><em>05</em> Détails du produit</p>
+          <h2 class="section-title reveal">Valeurs nutritionnelles<br /><span class="text-metal">&amp; ingrédients.</span></h2>
+          <p class="section-lede reveal">Description, valeurs nutritionnelles, ingrédients et mode d'emploi de la Gold Standard 100% Whey, pour la saveur et le format sélectionnés dans la boutique.</p>
+        </div>
+
+        <div class="reveal">
+          <div class="tabs" role="tablist" aria-label="Détails du produit">
+            <button role="tab" id="tab-desc" aria-controls="panel-desc" aria-selected="true"
+              tabindex="0">Description</button>
+            <button role="tab" id="tab-nutrition" aria-controls="panel-nutrition" aria-selected="false"
+              tabindex="-1">Valeurs nutritionnelles</button>
+            <button role="tab" id="tab-ingredients" aria-controls="panel-ingredients" aria-selected="false"
+              tabindex="-1">Ingrédients</button>
+            <button role="tab" id="tab-use" aria-controls="panel-use" aria-selected="false" tabindex="-1">Utilisation</button>
+            <span class="tab-indicator" aria-hidden="true"></span>
+          </div>
+
+          <div class="tab-panels">
+            <!-- Description: manufacturer information, attributed -->
+            <div role="tabpanel" id="panel-desc" aria-labelledby="tab-desc" class="tab-panel is-active" tabindex="0">
+              <div class="grid gap-10 lg:grid-cols-2">
+                <div class="space-y-4 text-lg leading-relaxed text-muted">
+                  <h3 class="panel-h">Optimum Nutrition Gold Standard 100% Whey</h3>
+                  <p>La Gold Standard 100% Whey est une <b class="text-ivory">protéine whey en poudre</b> fabriquée par Optimum Nutrition. Elle est conçue comme une protéine complète à digestion rapide, avec <b class="text-ivory">l'isolat de protéines de lactosérum comme source principale</b>, associé au concentré et aux protéines de lactosérum hydrolysées.</p>
+                  <p>Chaque dose apporte 24 g de protéines et 5,5 g de BCAA naturellement présents, qui contribuent, selon Optimum Nutrition, au soutien musculaire et à la récupération après l'effort. Elle s'adresse à tous les niveaux, du coureur régulier à l'athlète de force en compétition, en passant par l'habitué de la salle.</p>
+                  <p> Chez Optimum Nutrition, choisissez parmi huit saveurs, dont la whey Double Rich Chocolate, en pots de 2 lb et 5 lb.</p>
+                </div>
+                <div>
+                  <p class="font-mono text-[11px] uppercase tracking-[.18em] text-muted">Les atouts selon Optimum Nutrition</p>
+                  <ul class="label-claims mt-4">
+                    <li>24 g de protéines par dose pour développer et maintenir la masse musculaire</li>
+                    <li>5,5 g de BCAA par dose <small>(naturellement présents)</small></li>
+                    <li>L'isolat de whey est l'ingrédient n° 1</li>
+                    <li>100 % des protéines issues du lactosérum</li>
+                    <li>Sans gluten</li>
+                    <li>Testée pour les substances interdites <small>(Informed Choice)</small></li>
+                    <li>Se mélange avec un simple verre et une cuillère</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Nutrition: rendered for the selected flavor + size (script.js → renderNutrition) -->
+            <div role="tabpanel" id="panel-nutrition" aria-labelledby="tab-nutrition" class="tab-panel" tabindex="0"
+              hidden>
+              <p class="nf-variant">Affichage : <b data-nf-variant>Double Rich Chocolate, 2 lb (1,98 lb / 899 g)</b> · <a
+                  class="text-link" href="#shop">Changer de saveur ou de format</a></p>
+              <div class="grid gap-10 lg:grid-cols-[minmax(0,420px)_1fr] lg:items-start">
+                <div class="nf-label" role="group" aria-label="Valeurs nutritionnelles">
+                  <h3 class="nf-title">Valeurs nutritionnelles</h3>
+                  <p class="nf-line" data-nf-servings>29 doses par pot</p>
+                  <p class="nf-serving"><span>Dose</span><span data-nf-serving-full>31 g (environ 1 mesurette)</span>
+                  </p>
+                  <div class="nf-bar-thick"></div>
+                  <p class="nf-small">Quantité par dose</p>
+                  <p class="nf-cal"><span>Calories</span><span data-nf-kcal>120</span></p>
+                  <div class="nf-bar-mid"></div>
+                  <p class="nf-dv-head">% valeur quotidienne*</p>
+                  <table class="nf-table">
+                    <caption class="sr-only">Nutriments par dose et pourcentage de la valeur quotidienne</caption>
+                    <tbody id="nutritionRows"></tbody>
+                  </table>
+                  <div class="nf-bar-thick"></div>
+                  <p class="nf-foot" data-nf-foot>Source non significative de gras trans, de sucres ajoutés et de vitamine D.</p>
+                  <p class="nf-foot">*Le % de la valeur quotidienne indique la part qu'un nutriment contenu dans une dose représente dans l'alimentation d'une journée. La référence générale est de 2 000 calories par jour.</p>
+                </div>
+                <div class="space-y-5 text-muted">
+                  <p>Selon la saveur, une dose apporte 120 à 130 kcal pour une mesurette de 31 à 32 g, et toujours 24 g de protéines. Ces valeurs sont celles de l'étiquette américaine ; la composition peut varier selon le marché et le lot : seule l'étiquette de votre pot fait foi.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ingredients: rendered for the selected flavor + size -->
+            <div role="tabpanel" id="panel-ingredients" aria-labelledby="tab-ingredients" class="tab-panel" tabindex="0"
+              hidden>
+              <p class="nf-variant">Affichage : <b data-nf-variant>Double Rich Chocolate, 2 lb (1,98 lb / 899 g)</b> · <a
+                  class="text-link" href="#shop">Changer de saveur ou de format</a></p>
+              <div class="grid gap-10 lg:grid-cols-2">
+                <div>
+                  <h3 class="font-mono text-[11px] uppercase tracking-[.18em] text-muted">Ingrédients</h3>
+                  <p class="mt-4 font-serif text-[1.65rem] leading-snug text-ivory" data-ingredients>Mélange de protéines (isolat de protéines de lactosérum, concentré de protéines de lactosérum, protéines de lactosérum hydrolysées), cacao en poudre (traité aux alcalis), lécithine de tournesol et/ou de soja, arômes naturels et artificiels, acésulfame de potassium.</p>
+                </div>
+                <div class="space-y-4">
+                  <div class="allergen">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 3l9.5 17h-19z" />
+                      <path d="M12 10v4M12 17.5v.01" />
+                    </svg>
+                    <div><b data-contains>Contient : lait, soja.</b><span>Mention d'allergènes figurant sur l'étiquette.</span></div>
+                  </div>
+                  <p class="caffeine-note" data-caffeine hidden></p>
+                  <ul class="ingredient-chips" id="ingredientChips" aria-label="Ingrédients en bref"></ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- How to use: Optimum Nutrition's suggested use -->
+            <div role="tabpanel" id="panel-use" aria-labelledby="tab-use" class="tab-panel" tabindex="0" hidden>
+              <ol class="use-steps">
+                <li><span class="use-num">01</span>
+                  <h3>Doser</h3>
+                  <p>Ajoutez environ 1 mesurette (<span data-nf-serving>31 g</span>) de poudre.</p>
+                </li>
+                <li><span class="use-num">02</span>
+                  <h3>Verser</h3>
+                  <p>Ajoutez 180 à 240 ml d'eau froide, de lait ou d'une autre boisson.</p>
+                </li>
+                <li><span class="use-num">03</span>
+                  <h3>Mélanger</h3>
+                  <p>Remuez, secouez ou mixez environ 30 secondes, jusqu'à dissolution.</p>
+                </li>
+              </ol>
+              <div class="mt-8 grid gap-4 md:grid-cols-2">
+                <div class="source-card">
+                  <h3 class="font-mono text-[11px] uppercase tracking-[.18em] text-gold">Quand</h3>
+                  <p class="mt-2 text-ivory">Pour de meilleurs résultats, préparez votre shake 30 à 60 minutes après l'entraînement, ou prenez-le comme collation à tout moment dans le cadre d'une alimentation équilibrée.</p>
+                </div>
+                <div class="source-card">
+                  <h3 class="font-mono text-[11px] uppercase tracking-[.18em] text-gold">Conseil d'utilisation</h3>
+                  <p class="mt-2 text-ivory">Pour les adultes en bonne santé : couvrez vos besoins quotidiens en protéines en combinant aliments riches en protéines et compléments protéinés au fil de la journée, dans le cadre d'une alimentation équilibrée et d'un programme d'exercice.</p>
+                </div>
+              </div>
+              <p class="mt-6 text-sm text-muted">Mention figurant sur le pot : à utiliser uniquement comme complément alimentaire ; ne pas utiliser pour perdre du poids.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         REVIEWS
+         ===================================================== -->
+    <section id="reviews" class="section relative">
+      <div class="mx-auto max-w-site px-5 md:px-8">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow reveal"><em>06</em> Avis</p>
+            <h2 class="section-title reveal mt-5">Avis sur la<br /><span class="text-metal">Gold Standard Whey.</span></h2>
+            <p class="reveal mt-5 max-w-md text-muted">Des avis fictifs, rédigés pour illustrer cette section.</p>
+          </div>
+        </div>
+
+        <!-- Sample reviews: fictional, announced as such right above the cards (rendered by script.js) -->
+        <div class="review-list" id="reviewList"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         ABOUT
+         ===================================================== -->
+    <section id="about" class="section relative pt-0">
+      <div class="mx-auto max-w-site px-5 md:px-8">
+        <div class="about-grid">
+          <figure class="lifestyle lifestyle--tall reveal">
+            <img src="assets/img/lifestyle/shaker-gym.webp"
+              alt="Athlète en salle tenant un shaker Optimum Nutrition" width="1500" height="1030"
+              loading="lazy" decoding="async" />
+            <figcaption><span>S'entraîner</span>Intégrée à votre routine</figcaption>
+          </figure>
+
+          <div class="about-copy reveal" style="--d:1">
+            <p class="eyebrow"><em>07</em> À propos du concept</p>
+            <h2 class="about-statement">Un concept de page produit pour celles et ceux qui <span
+                class="text-metal">s'entraînent avec méthode</span> : des étiquettes claires et sans exagération.</h2>
+            <ul class="about-pillars">
+              <li><b>01</b>
+                <div>
+                  <h3>Un projet de portfolio</h3>
+                  <p>Design et développement front-end d'une page produit : sélecteur de saveurs, visuel par format, tableau nutritionnel et animations.</p>
+                </div>
+              </li>
+              <li><b>02</b>
+                <div>
+                  <h3>Des informations vérifiées</h3>
+                  <p>Valeurs nutritionnelles et ingrédients repris de l'étiquette du fabricant, pour chaque saveur et chaque format.</p>
+                </div>
+              </li>
+              <li><b>03</b>
+                <div>
+                  <h3>Non officiel</h3>
+                  <p>Ce site n'est ni affilié à Optimum Nutrition ni approuvé par la marque. Les visuels du produit servent uniquement de références.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <figure class="lifestyle lifestyle--wide reveal" style="--d:2">
+            <img src="assets/img/lifestyle/shaker-drink.webp"
+              alt="Athlète buvant dans un shaker Optimum Nutrition" width="1500" height="930" loading="lazy"
+              decoding="async" />
+            <figcaption><span>Récupérer</span>Un shake après la séance</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         FAQ
+         ===================================================== -->
+    <section id="faq" class="section relative pt-0">
+      <div class="mx-auto grid max-w-site gap-10 px-5 md:px-8 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <p class="eyebrow reveal"><em>08</em> FAQ</p>
+          <h2 class="section-title section-title--sm reveal mt-5">Gold Standard<br />Whey : FAQ<span
+              class="text-gold">.</span></h2>
+          <p class="reveal mt-5 max-w-xs text-sm text-muted">Protéines, doses, saveurs, allergènes et nature de ce concept.</p>
+        </div>
+        <div class="accordion reveal lg:col-span-8" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CTA
+         ===================================================== -->
+    <section id="cta" class="cta relative overflow-hidden">
+      <div class="cta-photo" aria-hidden="true">
+        <img src="assets/img/lifestyle/shaker-drink.webp" alt="" width="1500" height="930" loading="lazy"
+          decoding="async" />
+      </div>
+      <div class="relative mx-auto grid max-w-site items-center gap-6 px-5 py-24 md:px-8 lg:grid-cols-12 lg:py-28">
+        <div class="lg:col-span-7">
+          <p class="eyebrow reveal">Produit vedette</p>
+          <h2 class="cta-title reveal mt-6">Vos objectifs.<br />Votre discipline.<br /><span class="text-metal">Votre prochain niveau.</span></h2>
+          <p class="reveal mt-6 max-w-lg text-lg text-muted">Gold Standard 100% Whey d'Optimum Nutrition : 24 g de protéines par dose, huit saveurs, pots de 2 lb et 5 lb.</p>
+          <div class="reveal mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
+            <a href="#shop" class="btn btn-primary h-16 px-9 text-[13.5px]">
+              <span>EXPLORER LES SAVEURS</span>
+              <svg viewBox="0 0 24 24" class="btn-arrow h-5 w-5" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+            <p class="cta-price"><span>Black Friday · pot de 2 lb dès</span><b data-cta-price>519 DH</b><s
+                class="price-was" data-cta-was>649 DH</s></p>
+          </div>
+        </div>
+        <div class="relative lg:col-span-5">
+          <div class="cta-product reveal">
+            <div class="cta-arch" aria-hidden="true"></div>
+            <img src="assets/img/product/gold-standard-100-whey-double-rich-chocolate-2lb.webp"
+              alt="Optimum Nutrition Gold Standard 100% Whey, Double Rich Chocolate, pot de 2 lb" width="954" height="1600"
+              loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================
+       FOOTER
+       ===================================================== -->
+  <footer id="contact" class="footer">
+    <div class="mx-auto max-w-site px-5 md:px-8">
+      <div class="grid gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <a href="#home" class="brand" aria-label="Accueil">
+            <img class="brand-logo"   src="assets/img/brand/optimum-nutrition-logo-white.svg" alt="Optimum Nutrition" width="176" height="40"
+              loading="lazy" />
+          </a>        
+
+          <p class="mt-6 font-display text-3xl uppercase leading-none tracking-[.02em]">Libérez votre <span
+              class="text-metal">potentiel.</span></p>
+          <p class="mt-4 max-w-xs text-sm text-muted">Nutrition sportive premium pour les athlètes, les passionnés de fitness et tous ceux qui visent la performance.</p>
+          <!-- Official Optimum Nutrition accounts, as linked from optimumnutrition.com -->
+          <p class="social-label mt-7">Suivre <b>Optimum Nutrition</b></p>
+          <div class="mt-3 flex gap-2">
+            <a href="https://www.instagram.com/optimumnutrition/" class="social" target="_blank"
+              rel="noopener noreferrer" aria-label="Optimum Nutrition sur Instagram (nouvel onglet)"><svg
+                viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <path d="M17.5 6.5v.01" />
+              </svg></a>
+            <a href="https://www.facebook.com/optimumnutrition" class="social" target="_blank" rel="noopener noreferrer"
+              aria-label="Optimum Nutrition sur Facebook (nouvel onglet)"><svg viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5a.5.5 0 0 1 .5-.5z" />
+              </svg></a>
+            <a href="https://www.tiktok.com/@optimumnutrition_us" class="social" target="_blank"
+              rel="noopener noreferrer" aria-label="Optimum Nutrition sur TikTok (nouvel onglet)"><svg
+                viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" />
+                <path d="M14 3c.4 2.6 2.2 4.4 5 4.6" />
+              </svg></a>
+            <a href="https://www.youtube.com/user/optimumnutrition" class="social" target="_blank"
+              rel="noopener noreferrer" aria-label="Optimum Nutrition sur YouTube (nouvel onglet)"><svg
+                viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2.5" y="5.5" width="19" height="13" rx="4" />
+                <path d="M10.5 9.5v5l4.5-2.5z" />
+              </svg></a>
+          </div>
+        </div>
+
+        <div class="grid gap-10 sm:grid-cols-4 lg:col-span-8">
+          <div>
+            <h2 class="footer-h">Explorer</h2>
+            <ul class="footer-links">
+              <li><a href="#product">Produit</a></li>
+              <li><a href="#shop">Saveurs</a></li>
+              <li><a href="#details">Valeurs nutritionnelles</a></li>
+              <li><a href="#reviews">Avis</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="sm:col-span-3">
+            <h2 class="footer-h">Concept non officiel</h2>
+            <p class="footer-disclaimer">Concept de design non officiel, réalisé pour un portfolio. Ce site n'est ni affilié à Optimum Nutrition, ni sponsorisé, ni approuvé par la marque. Optimum Nutrition, ON, Gold Standard, leurs logos et les visuels produit appartiennent à leurs propriétaires et sont utilisés uniquement comme références produit. Les prix, l'offre Black Friday et les avis sont fictifs : aucun produit n'est vendu sur ce site.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-word" aria-hidden="true">ON</div>
+
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
