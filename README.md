@@ -4,7 +4,7 @@
 
 > **Disclaimer: unofficial academic project.** This website is an academic demonstration produced for a final-year project. It is **not** an official Optimum Nutrition website or store, and it is not affiliated with, sponsored by or endorsed by Optimum Nutrition. Optimum Nutrition, ON, Gold Standard, their logos and the product images belong to their respective owners and are used only as product references. Prices, the Black Friday offer and the customer reviews shown on the page are **fictional**. Nothing is sold, and no order or payment can be made.
 
-**Live demo:** `https://YOUR-USERNAME.github.io/gold-standard-whey-concept/` (available once GitHub Pages is enabled; see [Deployment](#9-deployment-github-pages))
+**Live demo:** `https://mostafa-be.github.io/gold-standard-whey-concept/` (available once GitHub Pages is enabled; see [Deployment](#9-deployment-github-pages))
 
 ---
 
@@ -158,7 +158,8 @@ The interface is written in **French**, uses French number formatting (decimal c
 ### 6.9 Performance and metadata
 - WebP images with explicit `width` and `height` to avoid layout shift, small versions for thumbnails, lazy loading below the fold, and a **preloaded, high-priority hero image**.
 - No JavaScript framework and no build step: three files that a browser can load directly.
-- Open Graph and Twitter metadata for link previews. The page is set to **`noindex`** so search engines never present this unofficial project as the brand's own page.
+- **Social sharing:** Open Graph and Twitter/X card metadata with a dedicated 1200×630 preview image (`assets/img/social/og-image.jpg`), absolute URLs and a canonical link, so links shared on Facebook, LinkedIn, WhatsApp or X show a rich preview.
+- The page is set to **`noindex`** so search engines never present this unofficial project as the brand's own page.
 
 ## 7. Design decisions
 
@@ -193,12 +194,12 @@ An Internet connection is needed for Tailwind CSS (CDN) and Google Fonts.
 1. Create an **empty** GitHub repository named `gold-standard-whey-concept`. Do not add a README, `.gitignore` or license, so the first push doesn't conflict.
 2. Connect the local project and push the `main` branch:
    ```bash
-   git remote add origin https://github.com/YOUR-USERNAME/gold-standard-whey-concept.git
+   git remote add origin https://github.com/mostafa-be/gold-standard-whey-concept.git
    git push -u origin main
    ```
 3. In the repository, open **Settings → Pages**.
 4. Under **Build and deployment**, select **Deploy from a branch**, then **Branch: `main`**, folder **`/ (root)`**, and click **Save**.
-5. After a minute or two, the site is available at `https://YOUR-USERNAME.github.io/gold-standard-whey-concept/`.
+5. After a minute or two, the site is available at `https://mostafa-be.github.io/gold-standard-whey-concept/`.
 
 All asset paths are relative, so the site works under the repository sub-path without configuration. The `.nojekyll` file tells GitHub Pages to serve the files as they are.
 
