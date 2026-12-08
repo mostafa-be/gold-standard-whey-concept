@@ -653,6 +653,8 @@ html.announce-off .announce { border-bottom-width: 0; visibility: hidden; }
 .footer-links { display: flex; flex-direction: column; gap: .65rem; }
 .footer-links a, .footer-links button, .footer-links span:not(.demo-tag) { font-size: 14.5px; color: var(--ivory); text-align: left; transition: color .25s; word-break: break-word; }
 .footer-links a:hover, .footer-links button:hover { color: var(--gold-light); }
+.footer-contact li { display: flex; align-items: baseline; gap: .8rem; }
+.footer-links span.contact-k { flex: none; width: 3.2rem; font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .social { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line-2); color: var(--ivory); transition: color .3s, border-color .3s, transform .4s var(--ease); }
 .social svg { width: 17px; height: 17px; }
 .social:hover { color: var(--gold-light); border-color: var(--gold); transform: translateY(-3px); }
