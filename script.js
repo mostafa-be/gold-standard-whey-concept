@@ -1,6 +1,6 @@
 /* =========================================================
    Gold Standard 100% Whey — unofficial landing page concept
-   - Portfolio project, not affiliated with Optimum Nutrition
+   - Academic final-year project (PFE), not affiliated with Optimum Nutrition
    - All content lives in STORE (single source of truth)
    - Nothing is sold: no cart, no checkout, no backend
    ========================================================= */
@@ -171,7 +171,7 @@
       { q: "Comment préparer un shake protéiné ?", a: "Mélangez environ une mesurette dans 180 à 240 ml d'eau froide, de lait ou d'une autre boisson, puis remuez, secouez ou mixez jusqu'à dissolution. Optimum Nutrition conseille de le prendre 30 à 60 minutes après l'entraînement, ou comme collation dans le cadre d'une alimentation équilibrée." },
       { q: "La Gold Standard 100% Whey contient-elle des allergènes ou du gluten ?", a: "Toutes les saveurs proposées portent la mention « Contient : lait, soja ». Optimum Nutrition la présente comme sans gluten et testée pour les substances interdites. Consultez la liste complète des ingrédients de votre saveur dans la section Valeurs nutritionnelles & ingrédients." },
       { q: "Quelles saveurs et quels formats existent ?", a: "Huit saveurs : Double Rich Chocolate, Extreme Milk Chocolate, Vanilla Ice Cream, Delicious Strawberry, Cookies & Cream, French Vanilla Crème, Mocha Cappuccino et Banana Cream, en pots de 2 lb et 5 lb. Mocha Cappuccino existe uniquement en 5 lb et contient 15 mg de caféine par dose." },
-      { q: "Ce site est-il officiel ? Peut-on y commander ?", a: "Non. Ce site est un concept de design non officiel, réalisé pour un portfolio. Il n'est ni affilié à Optimum Nutrition, ni sponsorisé, ni approuvé par la marque. Les prix, l'offre Black Friday −20 % et les avis sont fictifs : aucun produit n'est vendu et aucune commande n'est possible. Pour acheter la Gold Standard 100% Whey, adressez-vous à Optimum Nutrition ou à un revendeur agréé." },
+      { q: "Ce site est-il officiel ? Peut-on y commander ?", a: "Non. Ce site est un projet académique non officiel, réalisé dans le cadre d'un projet de fin d'études (PFE). Il n'est ni affilié à Optimum Nutrition, ni sponsorisé, ni approuvé par la marque. Les prix, l'offre Black Friday −20 % et les avis sont fictifs : aucun produit n'est vendu et aucune commande n'est possible. Pour acheter la Gold Standard 100% Whey, adressez-vous à Optimum Nutrition ou à un revendeur agréé." },
     ],
   };
 
