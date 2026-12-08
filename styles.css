@@ -667,7 +667,9 @@ html.announce-off .announce { border-bottom-width: 0; visibility: hidden; }
 .concept-strip { display: flex; align-items: center; justify-content: center; gap: .7rem; height: var(--concept-h); margin: 0; padding: 0 12px; background: var(--ivory); color: var(--obsidian); font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; }
 .concept-strip b { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 .concept-strip > span { overflow: hidden; text-overflow: ellipsis; }
-.footer-disclaimer { max-width: 62ch; font-size: 13px; line-height: 1.65; color: var(--muted); }
+/* Full-width academic disclaimer at the bottom of the footer */
+.footer-bottom { border-top: 1px solid var(--line-2); padding: 1.6rem 0 2.2rem; }
+.footer-disclaimer { max-width: 120ch; margin: 0 auto; font-size: 13px; line-height: 1.7; text-align: center; color: #CFCBC0; }
 
 /* ---------------------------------------------------------
    Scroll reveal
